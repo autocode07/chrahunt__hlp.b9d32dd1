@@ -1,0 +1,8 @@
+/*.egg-info/
+/.mypy_cache/
+/.nox/
+/.tox/
+/build/
+/dist/
+__pycache__/
+*.pyc
