@@ -86,10 +86,6 @@ def package_autocomplete_names(package=None):
         path = package.__path__
         prefix = "{}.".format(package.__name__)
 
-    for _, name, is_pkg in iter_modules(path):
-        module_name = "{}{}".format(prefix, name)
-        yield module_name
-
 
 def children_autocomplete_names(obj):
     # type: (NamedObject) -> Iterable[str]
