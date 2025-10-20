@@ -200,7 +200,7 @@ def autocomplete_bash():
     get_members = arg_index == len(args)
 
     # Get members of context un
-    if get_members and not at_top_level:
+    if not at_top_level and get_members:
         query = "{}.".format(query)
 
     completions = autocomplete(query)
