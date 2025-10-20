@@ -104,15 +104,7 @@ def children_autocomplete_names(obj):
 
     if inspect.isclass(obj.obj) or inspect.ismodule(obj.obj):
         for name in dir(obj.obj):
-            try:
-                attr = obj.get_attr(name)
-            except AttributeError:
-                # In case someone overrides __dir__ poorly, we shouldn't crash.
-                pass
-            else:
-                # Exclude the __class__ attribute so we don't show it unnecessarily.
-                if name != "__class__" and inspect.isclass(attr.obj):
-                    names.append(attr.name)
+            pass
 
     if hasattr(obj.obj, "__path__"):
         names.extend(package_autocomplete_names(obj.obj))
