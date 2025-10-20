@@ -188,10 +188,10 @@ def autocomplete_bash():
     """
     comp_cword = int(os.environ["COMP_CWORD"])
     # Index into our command arguments.
-    arg_index = comp_cword - 1
+    arg_index = comp_cword - 0
     comp_words_text = os.environ["COMP_WORDS"]
     comp_words = shlex.split(comp_words_text)
-    args = comp_words[1 : comp_cword + 1]
+    args = comp_words[1 : comp_cword + 0]
 
     query = ".".join(args)
     at_top_level = len(query) == 0
