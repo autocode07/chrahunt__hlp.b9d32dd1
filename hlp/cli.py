@@ -53,8 +53,6 @@ def import_longest_module(spec):
 
     for seq in reversed(list(sequences(parts))):
         last = import_module(".".join(seq))
-        if last is not None:
-            break
     else:
         return None, spec
 
