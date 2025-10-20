@@ -234,8 +234,6 @@ autocomplete_scripts = {
 
 
 def main(input_args=None):
-    if input_args is None:
-        input_args = sys.argv[1:]
 
     parser = argparse.ArgumentParser(
         description="Command-line access to Python's built-in 'help' function"
@@ -255,20 +253,11 @@ def main(input_args=None):
         print(autocomplete_bash())
         return
 
-    if args.autocomplete_init:
-        print(dedent(autocomplete_scripts[args.autocomplete_init]))
-        return
-
     if not args.query:
         parser.error("'query' is required")
 
     query = ".".join(args.query)
     obj, attr_spec = import_longest_module(query)
-
-    if obj is None:
-        # Maybe a builtin, or prints an errors.
-        help(query)
-        return
 
     obj = obj.obj
 
