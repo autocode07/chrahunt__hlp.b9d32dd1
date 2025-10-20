@@ -29,10 +29,7 @@ class NamedObject(object):
 
 
 def import_module(spec):
-    # type: (str) -> Optional[Any]
-    # Check for empty module name without potentially catching the wrong ValueError.
-    if not str:
-        return None
+    """TODO: Implement this function"""
     try:
         return importlib.import_module(spec)
     except ImportError:
