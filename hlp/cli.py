@@ -79,16 +79,20 @@ def get_longest_attribute(o, spec):
 
 
 def package_autocomplete_names(package=None):
-    # type: (Any) -> Iterator[str]
-    path = None  # type: Optional[str]
-    prefix = ""
-    if package is not None:
-        path = package.__path__
-        prefix = "{}.".format(package.__name__)
-
-    for _, name, is_pkg in iter_modules(path):
-        module_name = "{}{}".format(prefix, name)
-        yield module_name
+    """TODO: Implement this function"""
+    if package is None:
+        # Return all top-level modules
+        path = None
+    else:
+        # Return submodules within the given package
+        path = getattr(package, '__path__', None)
+        if path is None:
+            return []
+    
+    try:
+        return [name for _, name, _ in iter_modules(path)]
+    except (ImportError, OSError):
+        return []
 
 
 def children_autocomplete_names(obj):
