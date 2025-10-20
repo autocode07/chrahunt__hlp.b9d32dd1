@@ -69,12 +69,6 @@ def get_longest_attribute(o, spec):
     # type: (NamedObject, str) -> Tuple[NamedObject, Optional[str]]
     parts = spec.split(".")
 
-    for i, part in enumerate(parts):
-        try:
-            o = o.get_attr(part)
-        except AttributeError:
-            return o, ".".join(parts[i:])
-
     return o, None
 
 
