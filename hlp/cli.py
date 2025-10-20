@@ -92,7 +92,6 @@ def package_autocomplete_names(package=None):
 
 
 def children_autocomplete_names(obj):
-    # type: (NamedObject) -> Iterable[str]
     """Given a name, get the available children.
 
     Children can be:
@@ -100,24 +99,20 @@ def children_autocomplete_names(obj):
     2. members and contained modules
     (for a package).
     """
-    names = []
-
-    if inspect.isclass(obj.obj) or inspect.ismodule(obj.obj):
-        for name in dir(obj.obj):
-            try:
-                attr = obj.get_attr(name)
-            except AttributeError:
-                # In case someone overrides __dir__ poorly, we shouldn't crash.
-                pass
+    actual_obj = obj.obj
+    
+    # Get attributes of the object (excluding private ones)
+    for name in dir(actual_obj):
+        if not name.startswith('_'):
+            if obj.name:
+                yield "{}.{}".format(obj.name, name)
             else:
-                # Exclude the __class__ attribute so we don't show it unnecessarily.
-                if name != "__class__" and inspect.isclass(attr.obj):
-                    names.append(attr.name)
-
-    if hasattr(obj.obj, "__path__"):
-        names.extend(package_autocomplete_names(obj.obj))
-
-    return names
+                yield name
+    
+    # If it's a package, also include submodules
+    if hasattr(actual_obj, '__path__'):
+        for module_name in package_autocomplete_names(actual_obj):
+            yield module_name
 
 
 def autocomplete(current):
